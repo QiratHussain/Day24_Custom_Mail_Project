@@ -5,8 +5,7 @@ with open ("letter_start.txt") as letter_contents:
     letter_text= letter_contents.read()
     for name in names:
         stripped_name= name.strip()
+        new_letter=letter_text.replace("[name]", stripped_name)
         
         with open(f"Letter_for_{stripped_name}.docx ",mode='w') as complete_letter:
-            new_letter=letter_text.replace("[name]", stripped_name)
-            print(new_letter)
-            # complete_letter.write(letter_text)
+            complete_letter.write(letter_text)
